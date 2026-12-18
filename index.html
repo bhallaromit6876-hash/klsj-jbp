@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewelry &amp; Girvi Calculator</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Hind & Outfit (for Girvi tab) + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4af37;
+            --primary-dark: #b8941f;
+            --secondary-color: #2c3e50;
+            --secondary-dark: #1e293b;
+            --accent-color: #c0392b;
+            --light-bg: #f4f6f9;
+            --dark-text: #2c3e50;
+            --success-color: #27ae60;
+            --gold-light: #fff8e7;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.92) !important;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 0.5rem 0.85rem !important;
+            margin: 0.15rem 0.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-link.active {
+            color: #ffffff !important;
+            background-color: rgba(44, 62, 80, 0.35) !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Page Visibility */
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Styling */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--secondary-color), #34495e);
+            color: #ffffff;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.15rem 1.4rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .inner-card-header {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: #ffffff;
+            padding: 0.9rem 1.25rem;
+            border-bottom: none;
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border: none;
+            color: #ffffff;
+            border-radius: 25px;
+            padding: 0.65rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(184, 148, 31, 0.35);
+        }
+
+        .btn-slate {
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+            border: none;
+            color: #ffffff;
+            border-radius: 25px;
+            padding: 0.65rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn-slate:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #219a52);
+            border: none;
+            border-radius: 25px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            border-radius: 25px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0.6rem 0.9rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22);
+        }
+
+        .form-control[readonly] {
+            background-color: #f8f9fa;
+            color: #495057;
+        }
+
+        /* Rate Display & Breakdowns */
+        .rate-display {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .calculation-step {
+            background: #f8f9fa;
+            padding: 0.9rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .price-highlight {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .subtotal-price {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            padding: 1.1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .total-price {
+            background: linear-gradient(135deg, var(--success-color), #219a52);
+            color: #ffffff;
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+        }
+
+        .icon {
+            margin-right: 0.45rem;
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+        }
+
+        /* Girvi Module Specific Styling */
+        #girvi {
+            font-family: 'Hind', 'Inter', sans-serif;
+        }
+
+        .girvi-header-title {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .girvi-summary-card {
+            background: var(--gold-light);
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .girvi-stat-box small {
+            display: block;
+            font-size: 0.75rem;
+            color: #78350f;
+            font-weight: 500;
+        }
+
+        .girvi-stat-box span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        .girvi-callout {
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            color: #1e3a8a;
+        }
+
+        .girvi-sub-box {
+            background: #fafafa;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .girvi-topup-box {
+            background: #f0fdf4;
+            border: 1px dashed #86efac;
+            border-radius: 10px;
+            padding: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-interest { background: #fee2e2; color: #991b1b; }
+        .badge-principal { background: #dcfce7; color: #166534; }
+        .badge-topup { background: #dbeafe; color: #1e40af; }
+
+        /* Toast Container */
+        .toast-container-custom {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 1080;
+        }
+
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 1rem;
+            }
+            .rate-display {
+                padding: 1rem;
+            }
+            .subtotal-price {
+                font-size: 1.05rem;
+            }
+            .total-price {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Unified Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#dashboard" data-page="dashboard" onclick="showPage('dashboard', this); return false;">
+                <i class="fas fa-gem icon"></i>Jewelry &amp; Girvi Calculator
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard" data-page="dashboard" onclick="showPage('dashboard', this); return false;">
+                            <i class="fas fa-tachometer-alt icon"></i>RATE Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#silver" data-page="silver" onclick="showPage('silver', this); return false;">
+                            <i class="fas fa-coins icon"></i>Silver Calculator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gold" data-page="gold" onclick="showPage('gold', this); return false;">
+                            <i class="fas fa-ring icon"></i>Gold Calculator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#silverReturn" data-page="silverReturn" onclick="showPage('silverReturn', this); return false;">
+                            <i class="fas fa-undo-alt icon"></i>Silver Return
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#goldReturn" data-page="goldReturn" onclick="showPage('goldReturn', this); return false;">
+                            <i class="fas fa-hand-holding-usd icon"></i>Gold Return
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#girvi" data-page="girvi" onclick="showPage('girvi', this); return false;">
+                            <i class="fas fa-book-open icon"></i>Girvi Hisaab
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Notification Container (replaces alert()) -->
+    <div class="toast-container-custom" id="toastContainer"></div>
+
+    <!-- 1. RATE Dashboard Page -->
+    <div id="dashboard" class="page active">
+        <div class="container-fluid py-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="mb-0 fs-4"><i class="fas fa-cog icon"></i>Rate Dashboard</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <!-- Price Settings -->
+                                <div class="col-lg-6">
+                                    <div class="card h-100 border">
+                                        <div class="card-header inner-card-header d-flex justify-content-between align-items-center">
+                                            <h5 class="mb-0 fs-6">Price Settings</h5>
+                                            <button class="btn btn-gold btn-sm" onclick="toggleEditMode()" id="editBtn">
+                                                <i class="fas fa-edit icon"></i>Edit Prices
+                                            </button>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldPrice">Pure Gold Price per 10gm (₹)</label>
+                                                <input type="number" class="form-control" id="goldPrice" readonly>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldMakingPercent">Gold Making Charges (%)</label>
+                                                <input type="number" class="form-control" id="goldMakingPercent" readonly>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="silverPrice">Pure Silver Price per kg (₹)</label>
+                                                <input type="number" class="form-control" id="silverPrice" readonly>
+                                            </div>
+                                            <div id="saveSection" style="display:none;" class="pt-2">
+                                                <button class="btn btn-success me-2 mb-2" onclick="saveSettings()">
+                                                    <i class="fas fa-save icon"></i>Save Changes
+                                                </button>
+                                                <button class="btn btn-secondary mb-2" onclick="cancelEdit()">
+                                                    <i class="fas fa-times icon"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Calculated Rates -->
+                                <div class="col-lg-6">
+                                    <div class="card h-100 border">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Calculated Rates</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="rate-display">
+                                                <h6 class="fw-bold mb-3"><i class="fas fa-star icon text-warning"></i>Gold Jewelry Rates (per 10gm)</h6>
+                                                <div class="row g-2 text-center">
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block">18 Carat (75%)</small>
+                                                        <span class="price-highlight" id="gold18Rate">₹0</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block">20 Carat (84%)</small>
+                                                        <span class="price-highlight" id="gold20Rate">₹0</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block">22 Carat (92%)</small>
+                                                        <span class="price-highlight" id="gold22Rate">₹0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="rate-display">
+                                                <h6 class="fw-bold mb-2"><i class="fas fa-coins icon text-secondary"></i>Silver Jewelry Rate</h6>
+                                                <strong>Per 10gm: </strong>
+                                                <span class="price-highlight" id="silverRate">₹0</span>
+                                            </div>
+                                            <div class="rate-display mb-0">
+                                                <h6 class="fw-bold mb-2"><i class="fas fa-tools icon text-primary"></i>Making Charges</h6>
+                                                <strong>Gold Making: </strong>
+                                                <span id="goldMakingDisplay" class="fw-semibold">0%</span> per gram
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Silver Calculator Page -->
+    <div id="silver" class="page">
+        <div class="container-fluid py-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="mb-0 fs-4"><i class="fas fa-coins icon"></i>Silver Calculator</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Item Details</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="silverArticle">Select Article</label>
+                                                <select class="form-select" id="silverArticle" onchange="onSilverArticleChange()">
+                                                    <option value="normal">Normal Jewellery</option>
+                                                    <option value="sterling">92.5 Sterling Silver Jewellery</option>
+                                                    <option value="bartan">BARTAN + Moorti</option>
+                                                    <option value="chudi">S. CHUDI</option>
+                                                    <option value="other">OTHER ITEMS (Locket, Ring Etc)</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="silverWeight">Weight (grams)</label>
+                                                <input type="number" class="form-control" id="silverWeight" placeholder="Enter weight in grams" oninput="calculateSilverPrice()">
+                                            </div>
+                                            <div class="mb-3" id="makingChargeGroup">
+                                                <label class="form-label fw-semibold" id="makingChargeLabel" for="silverMakingChargeRate">Making Charge Rate (₹)</label>
+                                                <input type="number" class="form-control" id="silverMakingChargeRate" oninput="calculateSilverPrice()">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Price Breakdown</h5>
+                                        </div>
+                                        <div class="card-body" id="silverCalculation">
+                                            <div class="text-center text-muted py-4">
+                                                Enter weight to see calculation
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Gold Calculator Page -->
+    <div id="gold" class="page">
+        <div class="container-fluid py-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="mb-0 fs-4"><i class="fas fa-ring icon"></i>Gold Calculator</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Item Details</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldWeight">Weight (grams)</label>
+                                                <input type="number" class="form-control" id="goldWeight" placeholder="Enter weight in grams" oninput="calculateGoldPrice()">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldCarat">Gold Carat</label>
+                                                <select class="form-select" id="goldCarat" onchange="calculateGoldPrice()">
+                                                    <option value="">Select Carat</option>
+                                                    <option value="18">18 Carat (75%)</option>
+                                                    <option value="20">20 Carat (84%)</option>
+                                                    <option value="22">22 Carat (92%)</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldMakingCharge">Making Charges</label>
+                                                <input type="text" class="form-control" id="goldMakingCharge" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Price Breakdown</h5>
+                                        </div>
+                                        <div class="card-body" id="goldCalculation">
+                                            <div class="text-center text-muted py-4">
+                                                Enter weight and select carat to see calculation
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Silver Return Page -->
+    <div id="silverReturn" class="page">
+        <div class="container-fluid py-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="mb-0 fs-4"><i class="fas fa-undo-alt icon"></i>Silver Return Calculator</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Return Parameters</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="silverReturnWeight">Weight (grams)</label>
+                                                <input type="number" class="form-control" id="silverReturnWeight" placeholder="Enter weight in grams" oninput="calculateSilverReturn()">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="silverReturnPercent">Return Percentage by Weight (%)</label>
+                                                <input type="number" class="form-control" id="silverReturnPercent" value="100" placeholder="e.g. 100" oninput="calculateSilverReturn()">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="silverReturnRatePerGm">Return Silver Rate per gm (₹)</label>
+                                                <input type="number" class="form-control" id="silverReturnRatePerGm" oninput="calculateSilverReturn()">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Final Return Value</h5>
+                                        </div>
+                                        <div class="card-body d-flex flex-column justify-content-center" id="silverReturnCalculation">
+                                            <div class="text-center text-muted py-4">
+                                                Enter weight to view final return amount
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Gold Return Page -->
+    <div id="goldReturn" class="page">
+        <div class="container-fluid py-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="mb-0 fs-4"><i class="fas fa-hand-holding-usd icon"></i>Gold Return Calculator</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Return Parameters</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldReturnWeight">Weight (grams)</label>
+                                                <input type="number" class="form-control" id="goldReturnWeight" placeholder="Enter weight in grams" oninput="calculateGoldReturn()">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldReturnPercent">Return Percentage by Weight (%)</label>
+                                                <input type="number" class="form-control" id="goldReturnPercent" value="100" placeholder="e.g. 100" oninput="calculateGoldReturn()">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="goldReturnRatePerGm">Return Gold Rate per gm (₹)</label>
+                                                <input type="number" class="form-control" id="goldReturnRatePerGm" oninput="calculateGoldReturn()">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card border h-100">
+                                        <div class="card-header inner-card-header">
+                                            <h5 class="mb-0 fs-6">Final Return Value</h5>
+                                        </div>
+                                        <div class="card-body d-flex flex-column justify-content-center" id="goldReturnCalculation">
+                                            <div class="text-center text-muted py-4">
+                                                Enter weight to view final return amount
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Girvi Hisaab Ledger Page -->
+    <div id="girvi" class="page">
+        <div class="container-fluid py-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0 fs-4 girvi-header-title"><i class="fas fa-book-open icon"></i>Girvi Hisaab Ledger</h3>
+                    <small class="text-white-50">Top-up Loan, Reducing Balance &amp; Minimum 1 Month Rule Calculator</small>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <!-- Left Column: Controls -->
+                        <div class="col-lg-4">
+                            <!-- Initial Loan Details -->
+                            <div class="card border mb-4">
+                                <div class="card-header inner-card-header">
+                                    <h5 class="mb-0 fs-6">Initial Loan Details</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="itemName">Mortgage Item (Gehna)</label>
+                                        <input type="text" class="form-control" id="itemName" value="Gold Haar (Necklace)">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="initPrincipal">Initial Principal (₹ Mool)</label>
+                                        <input type="number" class="form-control" id="initPrincipal" value="100000" step="1000">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="ratePerMonth">Monthly Interest Rate (%)</label>
+                                        <input type="number" class="form-control" id="ratePerMonth" value="1.25" step="0.05">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="loanStartDate">Loan Date</label>
+                                        <input type="date" class="form-control" id="loanStartDate">
+                                    </div>
+                                    <button class="btn btn-gold w-100" onclick="resetLedger()">
+                                        <i class="fas fa-redo-alt icon"></i>Naya Khata Shuru Karein
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- New Entry Form -->
+                            <div class="card border">
+                                <div class="card-header inner-card-header">
+                                    <h5 class="mb-0 fs-6">Nayi Entry (Payment ya Top-up)</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="entryDate">Entry Date</label>
+                                        <input type="date" class="form-control" id="entryDate">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="txnType">Transaction Type</label>
+                                        <select class="form-select" id="txnType" onchange="updateFormFields()">
+                                            <option value="repay_standard">Grahak Jama: Standard (Pehle Byaj, bacha Mool)</option>
+                                            <option value="repay_custom">Grahak Jama: Custom Split (Manual Byaj &amp; Mool)</option>
+                                            <option value="topup">Grahak Ne Aur Liya: Top-up Loan (+ Mool Badhao)</option>
+                                            <option value="repay_principal_only">Grahak Jama: Sirf Mool me ghatao</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Standard / Principal Only Box -->
+                                    <div id="standardBox">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="payAmount">₹ Kul Jama Rashi (Customer Paid)</label>
+                                            <input type="number" class="form-control" id="payAmount" placeholder="e.g. 5000">
+                                        </div>
+                                    </div>
+
+                                    <!-- Custom Split Box -->
+                                    <div id="splitBox" class="girvi-sub-box mb-3" style="display:none;">
+                                        <div class="mb-2">
+                                            <label class="form-label fw-semibold" for="customInterest">₹ Byaj me jama (Interest)</label>
+                                            <input type="number" class="form-control" id="customInterest" placeholder="e.g. 2500" value="0">
+                                        </div>
+                                        <div>
+                                            <label class="form-label fw-semibold" for="customPrincipal">₹ Mool me jama (Principal)</label>
+                                            <input type="number" class="form-control" id="customPrincipal" placeholder="e.g. 10000" value="0">
+                                        </div>
+                                    </div>
+
+                                    <!-- Top-up Box -->
+                                    <div id="topupBox" class="girvi-topup-box mb-3" style="display:none;">
+                                        <div class="mb-2">
+                                            <label class="form-label fw-semibold text-success" for="topupAmount">₹ Aur Diya Gaya Mool (Top-up Given)</label>
+                                            <input type="number" class="form-control" id="topupAmount" placeholder="e.g. 20000">
+                                        </div>
+                                        <div>
+                                            <label class="form-label fw-semibold text-success" for="topupInterestHandling">Pichla Byaj Kaise Hua?</label>
+                                            <select class="form-select" id="topupInterestHandling">
+                                                <option value="cash">Customer ne pichla byaj nakad de diya</option>
+                                                <option value="accrue">Pichla byaj pending rakhein (settlement me jodenge)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-slate w-100" onclick="recordTransaction()">
+                                        <i class="fas fa-check-circle icon"></i>Entry Save Karein
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Ledger & Summary -->
+                        <div class="col-lg-8">
+                            <div class="card border h-100">
+                                <div class="card-header inner-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <h5 class="mb-0 fs-6">Khata Summary</h5>
+                                    <span id="itemTag" class="badge bg-warning text-dark"></span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="girvi-summary-card mb-3">
+                                        <div class="row g-3">
+                                            <div class="col-6 col-md-3 girvi-stat-box">
+                                                <small>Active Principal (Kul Mool)</small>
+                                                <span id="currentPrincipal">₹1,00,000</span>
+                                            </div>
+                                            <div class="col-6 col-md-3 girvi-stat-box">
+                                                <small>Pending Interest (Banta Byaj)*</small>
+                                                <span id="accruedInterest">₹0</span>
+                                            </div>
+                                            <div class="col-6 col-md-3 girvi-stat-box">
+                                                <small>Total Interest Collected</small>
+                                                <span id="totalInterestPaid">₹0</span>
+                                            </div>
+                                            <div class="col-6 col-md-3 girvi-stat-box">
+                                                <small>Full Settlement Amount</small>
+                                                <span id="settlementAmount">₹1,00,000</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="girvi-callout mb-3">
+                                        <strong>*Hisaab Niyam:</strong> Jab customer ₹20,000 aur leta hai, toh us din tak ka byaj pichle principal par lock hota hai aur us din se aage ka byaj naye kul mool par chalta hai. Agar 30 din se pehle chudaye, toh minimum 1 mahine ka byaj lagega.
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Days</th>
+                                                    <th>Vivaran (Detail)</th>
+                                                    <th>Byaj Jama</th>
+                                                    <th>Mool Badha/Ghata</th>
+                                                    <th>Bacha Mool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="ledgerTableBody">
+                                                <!-- Dynamic entries -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =========================================================
+         * Shared UI Utility: Toast Notification (replaces alert())
+         * ========================================================= */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const bgMap = {
+                success: 'bg-success text-white',
+                danger: 'bg-danger text-white',
+                warning: 'bg-warning text-dark',
+                info: 'bg-dark text-white'
+            };
+            const iconMap = {
+                success: 'fa-check-circle',
+                danger: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+
+            const toastEl = document.createElement('div');
+            toastEl.className = `toast align-items-center border-0 show mb-2 ${bgMap[type] || bgMap.info}`;
+            toastEl.setAttribute('role', 'alert');
+            toastEl.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body fw-medium">
+                        <i class="fas ${iconMap[type] || iconMap.info} me-2"></i>${message}
+                    </div>
+                    <button type="button" class="btn-close ${type === 'warning' ? '' : 'btn-close-white'} me-2 m-auto" aria-label="Close"></button>
+                </div>
+            `;
+
+            toastEl.querySelector('button').addEventListener('click', () => toastEl.remove());
+            container.appendChild(toastEl);
+
+            setTimeout(() => {
+                if (toastEl.parentNode) toastEl.remove();
+            }, 3500);
+        }
+
+        /* =========================================================
+         * Unified Tab Navigation (no implicit global event)
+         * ========================================================= */
+        function showPage(pageId, clickedElement) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) targetPage.classList.add('active');
+
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            if (clickedElement && clickedElement.classList.contains('nav-link')) {
+                clickedElement.classList.add('active');
+            }
+
+            // Collapse mobile navbar after click
+            const navCollapse = document.getElementById('navbarNav');
+            if (navCollapse && navCollapse.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                if (bsCollapse) bsCollapse.hide();
+            }
+        }
+
+        /* =========================================================
+         * JEWELRY PRICE CALCULATOR LOGIC
+         * ========================================================= */
+        const DEFAULT_VALUES = {
+            goldPrice: 65000,
+            goldMakingPercent: 10,
+            silverPrice: 75000
+        };
+
+        // Hidden gold carat multipliers and display labels
+        const GOLD_CARATS = {
+            18: { factor: 0.77, displayPurity: '75%' },
+            20: { factor: 0.85, displayPurity: '84%' },
+            22: { factor: 0.93, displayPurity: '92%' }
+        };
+
+        const GST_PERCENT = 3;
+        const SILVER_JEWELRY_PERCENT = 0.92;
+
+        // Default making rates for silver articles
+        const SILVER_ARTICLE_DEFAULTS = {
+            normal: 7,     // ₹7 per gm
+            bartan: 12,    // ₹12 per gm
+            chudi: 200     // ₹200 per article
+        };
+
+        let appSettings = {
+            goldPrice: DEFAULT_VALUES.goldPrice,
+            goldMakingPercent: DEFAULT_VALUES.goldMakingPercent,
+            silverPrice: DEFAULT_VALUES.silverPrice
+        };
+
+        function loadSettings() {
+            appSettings.goldPrice = parseFloat(localStorage.getItem('goldPrice')) || DEFAULT_VALUES.goldPrice;
+            appSettings.goldMakingPercent = parseFloat(localStorage.getItem('goldMakingPercent')) || DEFAULT_VALUES.goldMakingPercent;
+            appSettings.silverPrice = parseFloat(localStorage.getItem('silverPrice')) || DEFAULT_VALUES.silverPrice;
+
+            document.getElementById('goldPrice').value = appSettings.goldPrice;
+            document.getElementById('goldMakingPercent').value = appSettings.goldMakingPercent;
+            document.getElementById('silverPrice').value = appSettings.silverPrice;
+        }
+
+        function saveSettings() {
+            const goldPrice = parseFloat(document.getElementById('goldPrice').value);
+            const goldMakingPercent = parseFloat(document.getElementById('goldMakingPercent').value);
+            const silverPrice = parseFloat(document.getElementById('silverPrice').value);
+
+            if (isNaN(goldPrice) || goldPrice <= 0) {
+                return showToast('Please enter a valid gold price.', 'warning');
+            }
+            if (isNaN(goldMakingPercent) || goldMakingPercent < 0) {
+                return showToast('Please enter a valid gold making percentage.', 'warning');
+            }
+            if (isNaN(silverPrice) || silverPrice <= 0) {
+                return showToast('Please enter a valid silver price.', 'warning');
+            }
+
+            localStorage.setItem('goldPrice', goldPrice);
+            localStorage.setItem('goldMakingPercent', goldMakingPercent);
+            localStorage.setItem('silverPrice', silverPrice);
+
+            appSettings.goldPrice = goldPrice;
+            appSettings.goldMakingPercent = goldMakingPercent;
+            appSettings.silverPrice = silverPrice;
+
+            toggleEditMode();
+            updateDashboard();
+            resetReturnRates();
+            calculateSilverPrice();
+            calculateGoldPrice();
+            showToast('Settings saved! Values will persist after refresh.', 'success');
+        }
+
+        function toggleEditMode() {
+            const inputs = document.querySelectorAll('#goldPrice, #goldMakingPercent, #silverPrice');
+            const editBtn = document.getElementById('editBtn');
+            const saveSection = document.getElementById('saveSection');
+
+            if (inputs[0].hasAttribute('readonly')) {
+                inputs.forEach(input => input.removeAttribute('readonly'));
+                editBtn.innerHTML = '<i class="fas fa-times icon"></i>Cancel Edit';
+                saveSection.style.display = 'block';
+            } else {
+                inputs.forEach(input => input.setAttribute('readonly', true));
+                editBtn.innerHTML = '<i class="fas fa-edit icon"></i>Edit Prices';
+                saveSection.style.display = 'none';
+                loadSettings();
+                updateDashboard();
+            }
+        }
+
+        function cancelEdit() {
+            toggleEditMode();
+        }
+
+        function updateDashboard() {
+            const goldPrice = parseFloat(document.getElementById('goldPrice').value) || 0;
+            const goldMakingPercent = parseFloat(document.getElementById('goldMakingPercent').value) || 0;
+            const silverPrice = parseFloat(document.getElementById('silverPrice').value) || 0;
+
+            document.getElementById('gold18Rate').textContent = `₹${Math.round(goldPrice * GOLD_CARATS[18].factor)}`;
+            document.getElementById('gold20Rate').textContent = `₹${Math.round(goldPrice * GOLD_CARATS[20].factor)}`;
+            document.getElementById('gold22Rate').textContent = `₹${Math.round(goldPrice * GOLD_CARATS[22].factor)}`;
+
+            const silverRatePer10gm = Math.round((silverPrice / 1000) * 10 * SILVER_JEWELRY_PERCENT);
+            document.getElementById('silverRate').textContent = `₹${silverRatePer10gm}`;
+
+            document.getElementById('goldMakingDisplay').textContent = `${goldMakingPercent}%`;
+        }
+
+        function resetReturnRates() {
+            const pureSilverPricePerGram = (appSettings.silverPrice || DEFAULT_VALUES.silverPrice) / 1000;
+            const defaultSilverReturnRate = pureSilverPricePerGram * 0.80;
+            document.getElementById('silverReturnRatePerGm').value = defaultSilverReturnRate.toFixed(2);
+
+            const pureGoldPricePerGram = (appSettings.goldPrice || DEFAULT_VALUES.goldPrice) / 10;
+            const defaultGoldReturnRate = pureGoldPricePerGram * 0.92;
+            document.getElementById('goldReturnRatePerGm').value = defaultGoldReturnRate.toFixed(2);
+
+            calculateSilverReturn();
+            calculateGoldReturn();
+        }
+
+        function onSilverArticleChange() {
+            const article = document.getElementById('silverArticle').value;
+            const makingChargeGroup = document.getElementById('makingChargeGroup');
+            const makingChargeLabel = document.getElementById('makingChargeLabel');
+            const makingInput = document.getElementById('silverMakingChargeRate');
+
+            if (article === 'normal') {
+                makingChargeGroup.style.display = 'block';
+                makingChargeLabel.textContent = 'Making Charges per gram (₹)';
+                makingInput.value = SILVER_ARTICLE_DEFAULTS.normal;
+            } else if (article === 'bartan') {
+                makingChargeGroup.style.display = 'block';
+                makingChargeLabel.textContent = 'Making Charges per gram (₹)';
+                makingInput.value = SILVER_ARTICLE_DEFAULTS.bartan;
+            } else if (article === 'chudi') {
+                makingChargeGroup.style.display = 'block';
+                makingChargeLabel.textContent = 'Making Charges per article (₹)';
+                makingInput.value = SILVER_ARTICLE_DEFAULTS.chudi;
+            } else {
+                makingChargeGroup.style.display = 'none';
+                makingInput.value = 0;
+            }
+            calculateSilverPrice();
+        }
+
+        function calculateSilverPrice() {
+            const weight = parseFloat(document.getElementById('silverWeight').value);
+            const article = document.getElementById('silverArticle').value;
+            const silverPrice = parseFloat(appSettings.silverPrice) || DEFAULT_VALUES.silverPrice;
+            const makingRate = parseFloat(document.getElementById('silverMakingChargeRate').value) || 0;
+            const container = document.getElementById('silverCalculation');
+
+            if (!weight || weight <= 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4">Enter weight to see calculation</div>';
+                return;
+            }
+
+            const pureSilverPricePerGram = silverPrice / 1000;
+            const calcSilverJewelleryRatePerGram = pureSilverPricePerGram * SILVER_JEWELRY_PERCENT;
+
+            let calculationHtml = '';
+
+            if (article === 'normal' || article === 'bartan') {
+                const rawSilverValue = calcSilverJewelleryRatePerGram * weight;
+                const totalMakingCharges = makingRate * weight;
+                const amountWithoutGst = rawSilverValue + totalMakingCharges;
+                const gstAmount = amountWithoutGst * (GST_PERCENT / 100);
+                const amountWithGst = amountWithoutGst + gstAmount;
+
+                calculationHtml = `
+                    <div class="calculation-step">
+                        <strong>Calculated Silver Jewellery Rate:</strong> ₹${calcSilverJewelleryRatePerGram.toFixed(2)} / gm
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Silver Value:</strong> ₹${rawSilverValue.toFixed(2)}<br>
+                        <small class="text-muted">${weight}g × ₹${calcSilverJewelleryRatePerGram.toFixed(2)}</small>
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Making Charges:</strong> ₹${totalMakingCharges.toFixed(2)}<br>
+                        <small class="text-muted">${weight}g × ₹${makingRate} / gm</small>
+                    </div>
+                    <div class="subtotal-price">
+                        <i class="fas fa-file-invoice-dollar icon"></i>Amount (Without GST): ₹${amountWithoutGst.toFixed(2)}
+                    </div>
+                    <div class="calculation-step">
+                        <strong>GST (3%):</strong> ₹${gstAmount.toFixed(2)}
+                    </div>
+                    <div class="total-price">
+                        <i class="fas fa-rupee-sign icon"></i>Amount (With GST): ₹${amountWithGst.toFixed(2)}
+                    </div>
+                `;
+            } else if (article === 'sterling') {
+                const rawSilverValue = pureSilverPricePerGram * weight;
+                const totalMakingCharges = rawSilverValue;
+                const amountWithoutGst = rawSilverValue + totalMakingCharges;
+                const gstAmount = amountWithoutGst * (GST_PERCENT / 100);
+                const amountWithGst = amountWithoutGst + gstAmount;
+
+                calculationHtml = `
+                    <div class="calculation-step">
+                        <strong>Pure Silver Rate:</strong> ₹${pureSilverPricePerGram.toFixed(2)} / gm
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Silver Value:</strong> ₹${rawSilverValue.toFixed(2)}<br>
+                        <small class="text-muted">${weight}g × ₹${pureSilverPricePerGram.toFixed(2)}</small>
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Making Charges:</strong> ₹${totalMakingCharges.toFixed(2)}
+                    </div>
+                    <div class="subtotal-price">
+                        <i class="fas fa-file-invoice-dollar icon"></i>Amount (Without GST): ₹${amountWithoutGst.toFixed(2)}
+                    </div>
+                    <div class="calculation-step">
+                        <strong>GST (3%):</strong> ₹${gstAmount.toFixed(2)}
+                    </div>
+                    <div class="total-price">
+                        <i class="fas fa-rupee-sign icon"></i>Amount (With GST): ₹${amountWithGst.toFixed(2)}
+                    </div>
+                `;
+            } else if (article === 'chudi') {
+                const rawSilverValue = pureSilverPricePerGram * weight;
+                const totalMakingCharges = makingRate;
+                const amountWithoutGst = rawSilverValue + totalMakingCharges;
+                const gstAmount = amountWithoutGst * (GST_PERCENT / 100);
+                const amountWithGst = amountWithoutGst + gstAmount;
+
+                calculationHtml = `
+                    <div class="calculation-step">
+                        <strong>Pure Silver Rate:</strong> ₹${pureSilverPricePerGram.toFixed(2)} / gm
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Silver Value:</strong> ₹${rawSilverValue.toFixed(2)}<br>
+                        <small class="text-muted">${weight}g × ₹${pureSilverPricePerGram.toFixed(2)}</small>
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Making Charges:</strong> ₹${totalMakingCharges.toFixed(2)}<br>
+                        <small class="text-muted">Per article charge</small>
+                    </div>
+                    <div class="subtotal-price">
+                        <i class="fas fa-file-invoice-dollar icon"></i>Amount (Without GST): ₹${amountWithoutGst.toFixed(2)}
+                    </div>
+                    <div class="calculation-step">
+                        <strong>GST (3%):</strong> ₹${gstAmount.toFixed(2)}
+                    </div>
+                    <div class="total-price">
+                        <i class="fas fa-rupee-sign icon"></i>Amount (With GST): ₹${amountWithGst.toFixed(2)}
+                    </div>
+                `;
+            } else if (article === 'other') {
+                const rawSilverValue = calcSilverJewelleryRatePerGram * weight;
+                const totalMakingCharges = 0.7 * rawSilverValue;
+                const amountWithoutGst = rawSilverValue + totalMakingCharges;
+                const gstAmount = amountWithoutGst * (GST_PERCENT / 100);
+                const amountWithGst = amountWithoutGst + gstAmount;
+
+                calculationHtml = `
+                    <div class="calculation-step">
+                        <strong>Calculated Silver Jewellery Rate:</strong> ₹${calcSilverJewelleryRatePerGram.toFixed(2)} / gm
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Silver Value:</strong> ₹${rawSilverValue.toFixed(2)}<br>
+                        <small class="text-muted">${weight}g × ₹${calcSilverJewelleryRatePerGram.toFixed(2)}</small>
+                    </div>
+                    <div class="calculation-step">
+                        <strong>Making Charges:</strong> ₹${totalMakingCharges.toFixed(2)}
+                    </div>
+                    <div class="subtotal-price">
+                        <i class="fas fa-file-invoice-dollar icon"></i>Amount (Without GST): ₹${amountWithoutGst.toFixed(2)}
+                    </div>
+                    <div class="calculation-step">
+                        <strong>GST (3%):</strong> ₹${gstAmount.toFixed(2)}
+                    </div>
+                    <div class="total-price">
+                        <i class="fas fa-rupee-sign icon"></i>Amount (With GST): ₹${amountWithGst.toFixed(2)}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = calculationHtml;
+        }
+
+        function calculateGoldPrice() {
+            const weight = parseFloat(document.getElementById('goldWeight').value);
+            const carat = document.getElementById('goldCarat').value;
+            const goldPrice = parseFloat(appSettings.goldPrice) || DEFAULT_VALUES.goldPrice;
+            const goldMakingPercent = parseFloat(appSettings.goldMakingPercent) || DEFAULT_VALUES.goldMakingPercent;
+            const container = document.getElementById('goldCalculation');
+
+            if (!weight || weight <= 0 || !carat) {
+                document.getElementById('goldMakingCharge').value = '';
+                container.innerHTML = '<div class="text-center text-muted py-4">Enter weight and select carat to see calculation</div>';
+                return;
+            }
+
+            const caratData = GOLD_CARATS[carat];
+            const goldPricePerGram = (goldPrice / 10) * caratData.factor;
+            const rawGoldValue = goldPricePerGram * weight;
+            const makingCharge = rawGoldValue * (goldMakingPercent / 100);
+            const amountWithoutGst = rawGoldValue + makingCharge;
+            const gstAmount = amountWithoutGst * (GST_PERCENT / 100);
+            const amountWithGst = amountWithoutGst + gstAmount;
+
+            document.getElementById('goldMakingCharge').value = `₹${makingCharge.toFixed(2)} (${goldMakingPercent}%)`;
+
+            container.innerHTML = `
+                <div class="calculation-step">
+                    <strong>${carat} Carat (${caratData.displayPurity}) Gold Rate per gram:</strong> ₹${goldPricePerGram.toFixed(2)}
+                </div>
+                <div class="calculation-step">
+                    <strong>Raw Gold Value:</strong> ₹${rawGoldValue.toFixed(2)}<br>
+                    <small class="text-muted">${weight}g × ₹${goldPricePerGram.toFixed(2)}</small>
+                </div>
+                <div class="calculation-step">
+                    <strong>Making Charges (${goldMakingPercent}%):</strong> ₹${makingCharge.toFixed(2)}<br>
+                    <small class="text-muted">${goldMakingPercent}% of Raw Gold Value</small>
+                </div>
+                <div class="subtotal-price">
+                    <i class="fas fa-file-invoice-dollar icon"></i>Amount (Without GST): ₹${amountWithoutGst.toFixed(2)}
+                </div>
+                <div class="calculation-step">
+                    <strong>GST (3%):</strong> ₹${gstAmount.toFixed(2)}
+                </div>
+                <div class="total-price">
+                    <i class="fas fa-rupee-sign icon"></i>Amount (With GST): ₹${amountWithGst.toFixed(2)}
+                </div>
+            `;
+        }
+
+        function calculateSilverReturn() {
+            const weight = parseFloat(document.getElementById('silverReturnWeight').value);
+            const returnPercent = parseFloat(document.getElementById('silverReturnPercent').value);
+            const returnRate = parseFloat(document.getElementById('silverReturnRatePerGm').value);
+            const container = document.getElementById('silverReturnCalculation');
+
+            if (!weight || weight <= 0 || isNaN(returnPercent) || returnPercent < 0 || isNaN(returnRate) || returnRate < 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4">Enter valid weight, percentage, and rate</div>';
+                return;
+            }
+
+            const effectiveWeight = weight * (returnPercent / 100);
+            const finalAmount = effectiveWeight * returnRate;
+
+            container.innerHTML = `
+                <div class="total-price mt-0">
+                    <i class="fas fa-rupee-sign icon"></i>Final Return Amount: ₹${finalAmount.toFixed(2)}
+                </div>
+            `;
+        }
+
+        function calculateGoldReturn() {
+            const weight = parseFloat(document.getElementById('goldReturnWeight').value);
+            const returnPercent = parseFloat(document.getElementById('goldReturnPercent').value);
+            const returnRate = parseFloat(document.getElementById('goldReturnRatePerGm').value);
+            const container = document.getElementById('goldReturnCalculation');
+
+            if (!weight || weight <= 0 || isNaN(returnPercent) || returnPercent < 0 || isNaN(returnRate) || returnRate < 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4">Enter valid weight, percentage, and rate</div>';
+                return;
+            }
+
+            const effectiveWeight = weight * (returnPercent / 100);
+            const finalAmount = effectiveWeight * returnRate;
+
+            container.innerHTML = `
+                <div class="total-price mt-0">
+                    <i class="fas fa-rupee-sign icon"></i>Final Return Amount: ₹${finalAmount.toFixed(2)}
+                </div>
+            `;
+        }
+
+        /* =========================================================
+         * GIRVI HISAAB LEDGER LOGIC
+         * ========================================================= */
+        let state = {
+            principal: 100000,
+            rate: 1.25,
+            loanStartDate: null,
+            lastDate: null,
+            totalInterestEarned: 0,
+            unpaidCarriedInterest: 0,
+            history: []
+        };
+
+        function updateFormFields() {
+            const type = document.getElementById('txnType').value;
+            document.getElementById('standardBox').style.display = (type === 'repay_standard' || type === 'repay_principal_only') ? 'block' : 'none';
+            document.getElementById('splitBox').style.display = (type === 'repay_custom') ? 'block' : 'none';
+            document.getElementById('topupBox').style.display = (type === 'topup') ? 'block' : 'none';
+        }
+
+        function initGirviDates() {
+            const today = new Date();
+            const twoMonthsAgo = new Date();
+            twoMonthsAgo.setMonth(today.getMonth() - 2);
+
+            document.getElementById('loanStartDate').value = twoMonthsAgo.toISOString().split('T')[0];
+            document.getElementById('entryDate').value = today.toISOString().split('T')[0];
+            resetLedger();
+        }
+
+        function resetLedger() {
+            const initP = parseFloat(document.getElementById('initPrincipal').value) || 100000;
+            const rate = parseFloat(document.getElementById('ratePerMonth').value) || 1.25;
+            const sDate = document.getElementById('loanStartDate').value;
+
+            state = {
+                principal: initP,
+                rate: rate,
+                loanStartDate: new Date(sDate),
+                lastDate: new Date(sDate),
+                totalInterestEarned: 0,
+                unpaidCarriedInterest: 0,
+                history: []
+            };
+
+            document.getElementById('itemTag').innerText = document.getElementById('itemName').value;
+            renderLedger();
+        }
+
+        function calculateDays(d1, d2) {
+            const diff = Math.abs(d2 - d1);
+            return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+        }
+
+        function calculateAccruedInterest(fromDate, toDate, principal) {
+            if (principal <= 0) return 0;
+            const totalDaysFromStart = calculateDays(state.loanStartDate, toDate);
+            const daysSinceLast = calculateDays(fromDate, toDate);
+
+            let effectiveDays = daysSinceLast;
+            // Minimum 1 month rule for initial period
+            if (totalDaysFromStart < 30 && state.history.length === 0) {
+                effectiveDays = 30;
+            }
+
+            return Math.round(principal * (state.rate / 100) * (effectiveDays / 30));
+        }
+
+        function recordTransaction() {
+            const dateInput = document.getElementById('entryDate').value;
+            const entryDate = new Date(dateInput);
+            const type = document.getElementById('txnType').value;
+
+            if (!dateInput || isNaN(entryDate.getTime())) {
+                showToast("Kripya valid Entry Date chunein.", "warning");
+                return;
+            }
+
+            if (entryDate < state.lastDate) {
+                showToast("Entry date pichli transaction date se pehle ki nahi ho sakti.", "warning");
+                return;
+            }
+
+            const days = calculateDays(state.lastDate, entryDate);
+            const periodInterest = calculateAccruedInterest(state.lastDate, entryDate, state.principal);
+
+            let note = "";
+            let interestPaid = 0;
+            let principalChange = 0; // + for topup, - for repayment
+
+            if (type === 'topup') {
+                const topupAmt = parseFloat(document.getElementById('topupAmount').value) || 0;
+                if (topupAmt <= 0) {
+                    showToast("Kripya valid Top-up amount dalein.", "warning");
+                    return;
+                }
+                const handling = document.getElementById('topupInterestHandling').value;
+                if (handling === 'cash') {
+                    interestPaid = periodInterest;
+                    state.totalInterestEarned += periodInterest;
+                    note = `Top-up Diya (+₹${topupAmt.toLocaleString('en-IN')}) | Pichla Byaj Nakad Aaya`;
+                } else {
+                    state.unpaidCarriedInterest += periodInterest;
+                    note = `Top-up Diya (+₹${topupAmt.toLocaleString('en-IN')}) | Pichla Byaj Pending Chhoda`;
+                }
+                principalChange = topupAmt;
+                state.principal += topupAmt;
+            } else if (type === 'repay_custom') {
+                const iPaid = parseFloat(document.getElementById('customInterest').value) || 0;
+                const pPaid = parseFloat(document.getElementById('customPrincipal').value) || 0;
+                if (iPaid <= 0 && pPaid <= 0) {
+                    showToast("Byaj ya Mool mein se kisi ek mein amount daalna zaroori hai.", "warning");
+                    return;
+                }
+                interestPaid = iPaid;
+                principalChange = -pPaid;
+                state.principal = Math.max(0, state.principal - pPaid);
+                state.totalInterestEarned += iPaid;
+                note = "Custom Split Jama";
+            } else if (type === 'repay_standard') {
+                const totalPaid = parseFloat(document.getElementById('payAmount').value) || 0;
+                if (totalPaid <= 0) {
+                    showToast("Kripya valid jama amount dalein.", "warning");
+                    return;
+                }
+                const totalInterestDue = periodInterest + state.unpaidCarriedInterest;
+                if (totalPaid >= totalInterestDue) {
+                    interestPaid = totalInterestDue;
+                    state.unpaidCarriedInterest = 0;
+                    const remainingForPrincipal = totalPaid - totalInterestDue;
+                    principalChange = -remainingForPrincipal;
+                    state.principal = Math.max(0, state.principal - remainingForPrincipal);
+                } else {
+                    interestPaid = totalPaid;
+                    state.unpaidCarriedInterest = totalInterestDue - totalPaid;
+                    principalChange = 0;
+                }
+                state.totalInterestEarned += interestPaid;
+                note = "Standard Jama (Byaj pehle)";
+            } else if (type === 'repay_principal_only') {
+                const totalPaid = parseFloat(document.getElementById('payAmount').value) || 0;
+                if (totalPaid <= 0) {
+                    showToast("Kripya valid jama amount dalein.", "warning");
+                    return;
+                }
+                state.unpaidCarriedInterest += periodInterest;
+                principalChange = -totalPaid;
+                state.principal = Math.max(0, state.principal - totalPaid);
+                note = "Grahak Demand: Sirf Mool Ghata";
+            }
+
+            state.lastDate = entryDate;
+
+            state.history.push({
+                date: dateInput,
+                days: days,
+                note: note,
+                interest: interestPaid,
+                principalChange: principalChange,
+                balPrincipal: state.principal
+            });
+
+            // Reset inputs
+            document.getElementById('payAmount').value = '';
+            document.getElementById('topupAmount').value = '';
+            document.getElementById('customInterest').value = '0';
+            document.getElementById('customPrincipal').value = '0';
+
+            renderLedger();
+            showToast("Entry safaltapoorvak save ho gayi!", "success");
+        }
+
+        function renderLedger() {
+            document.getElementById('currentPrincipal').innerText = '₹' + state.principal.toLocaleString('en-IN');
+            document.getElementById('totalInterestPaid').innerText = '₹' + state.totalInterestEarned.toLocaleString('en-IN');
+
+            // Settlement estimate as of today
+            const today = new Date();
+            const periodInt = calculateAccruedInterest(state.lastDate, today, state.principal);
+            const totalPendingInt = periodInt + state.unpaidCarriedInterest;
+
+            document.getElementById('accruedInterest').innerText = '₹' + totalPendingInt.toLocaleString('en-IN');
+            document.getElementById('settlementAmount').innerText = '₹' + (state.principal + totalPendingInt).toLocaleString('en-IN');
+
+            const tbody = document.getElementById('ledgerTableBody');
+            tbody.innerHTML = '';
+
+            if (state.history.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Abhi tak koi entry nahi hui hai.</td></tr>`;
+                return;
+            }
+
+            state.history.forEach(row => {
+                const tr = document.createElement('tr');
+                let pChangeHtml = '';
+                if (row.principalChange > 0) {
+                    pChangeHtml = `<span class="tag-badge badge-topup">+₹${row.principalChange.toLocaleString('en-IN')} (Diya)</span>`;
+                } else if (row.principalChange < 0) {
+                    pChangeHtml = `<span class="tag-badge badge-principal">-₹${Math.abs(row.principalChange).toLocaleString('en-IN')} (Jama)</span>`;
+                } else {
+                    pChangeHtml = `<span>₹0</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="text-nowrap">${row.date}</td>
+                    <td class="text-nowrap">${row.days} d</td>
+                    <td>${row.note}</td>
+                    <td><span class="tag-badge badge-interest">₹${row.interest.toLocaleString('en-IN')}</span></td>
+                    <td>${pChangeHtml}</td>
+                    <td class="text-nowrap"><strong>₹${row.balPrincipal.toLocaleString('en-IN')}</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* =========================================================
+         * App Initialization
+         * ========================================================= */
+        function initApp() {
+            loadSettings();
+            updateDashboard();
+            onSilverArticleChange();
+            resetReturnRates();
+            initGirviDates();
+            updateFormFields();
+
+            // Live dashboard updates when inputs change in edit mode
+            document.getElementById('goldPrice').addEventListener('input', updateDashboard);
+            document.getElementById('goldMakingPercent').addEventListener('input', updateDashboard);
+            document.getElementById('silverPrice').addEventListener('input', updateDashboard);
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
